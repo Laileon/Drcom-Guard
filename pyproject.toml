@@ -1,0 +1,24 @@
+# 声明发行包、随包档案与命令行入口。
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drcom-guard"
+version = "0.1.0"
+description = "Conservative Dr.COM eportal authentication guard"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+classifiers = ["Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3"]
+
+[project.scripts]
+drcom-guard = "drcom_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+drcom_guard = ["profiles/*.json"]

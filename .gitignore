@@ -1,0 +1,19 @@
+# 忽略本地凭据、状态、日志和构建产物。
+config.env
+credentials.env
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.egg-info/
+build/
+dist/
+state/
+logs/
+evidence/
+*.tar.gz
+backup-*/
+*.bak
+*.backup
+*.log.1
