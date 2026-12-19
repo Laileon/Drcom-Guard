@@ -1,0 +1,8 @@
+{
+  "description": "保存从旧版离线响应形状提炼的脱敏黄金样本，地址与终端标识均为测试值。",
+  "chkstatus_online": "dr1002({\"result\":1,\"v46ip\":\"192.0.2.40\",\"terminalidentity\":1})",
+  "chkstatus_offline": "dr1002({\"result\":0,\"v46ip\":\"192.0.2.40\",\"wlanusermac\":\"020000000040\",\"ss5\":\"fixture-opaque-ss5\",\"uid\":\"fixture-user-id\",\"terminalidentity\":1});",
+  "login_success": "dr1003({\"result\":1,\"msg\":\"success\"});",
+  "login_failure": "dr1003({\"result\":0,\"ret_code\":1,\"msg\":\"密码错误\"});",
+  "portal_root": "<title>校园网认证</title><script>authloginport=801; authloginpath='/eportal/?c=ACSetting&a=Login'; authloginparam='url=drappall'; authuserfield='DDDDD'; authpassfield='upass'; authsuccess='Dr.COMWebLoginID_3.htm'; authfail='Dr.COMWebLoginID_2.htm'; terminalidentity=1;</script>"
+}
