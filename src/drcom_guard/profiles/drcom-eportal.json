@@ -1,0 +1,30 @@
+{
+  "description": "记录 Dr.COM eportal 的登录接口、状态接口及脱敏证据白名单。",
+  "login_port": 801,
+  "login_path": "/eportal/portal/login",
+  "login_method": "1",
+  "js_version": "4.X",
+  "terminal_type": "1",
+  "lang": "zh-cn",
+  "chkstatus_path": "/drcom/chkstatus",
+  "chkstatus_callback": "dr1002",
+  "login_callback": "dr1003",
+  "success_marker": "Dr.COMWebLoginID_3.htm",
+  "failure_marker": "Dr.COMWebLoginID_2.htm",
+  "root_fields": {
+    "authloginport": "801",
+    "authloginpath": "/eportal/?c=ACSetting&a=Login",
+    "authloginparam": "url=drappall",
+    "authuserfield": "DDDDD",
+    "authpassfield": "upass",
+    "terminalidentity": "1",
+    "authsuccess": "Dr.COMWebLoginID_3.htm",
+    "authfail": "Dr.COMWebLoginID_2.htm"
+  },
+  "known_paths": ["/", "/eportal", "/eportal/", "/drcom/chkstatus", "/eportal/portal/login",
+                  "/Dr.COMWebLoginID_3.htm", "/Dr.COMWebLoginID_2.htm"],
+  "known_fields": ["DDDDD", "upass", "0MKKey", "user_account", "user_password",
+                   "wlanuserip", "wlanacip", "wlanusermac", "mac", "terminalidentity",
+                   "captcha", "verifycode", "vcode"],
+  "known_titles": ["Dr.COM", "Dr.COM Web Login", "ePortal", "校园网认证", "上网认证", "登录成功", "登录失败"]
+}
