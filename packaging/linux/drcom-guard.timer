@@ -1,0 +1,13 @@
+# 为墙口恢复和日常复测调度单轮服务。
+[Unit]
+Description=Run the Dr.COM eportal guard every two minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+# 探测偶尔超过两分钟时，从服务结束时再安排一次，避免漏掉后续轮次。
+OnUnitInactiveSec=2min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

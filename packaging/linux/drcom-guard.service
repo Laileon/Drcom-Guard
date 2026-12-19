@@ -1,0 +1,18 @@
+# 在最小可写范围内执行一轮探测与认证。
+[Unit]
+Description=Dr.COM eportal connectivity guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=drcom-guard
+Group=drcom-guard
+ExecStart=/usr/local/bin/drcom-guard run --yes --trigger-source timer
+SuccessExitStatus=10 20 21 25 26
+TimeoutStartSec=155
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/drcom-guard /var/log/drcom-guard
+PrivateTmp=yes
