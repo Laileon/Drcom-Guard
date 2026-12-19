@@ -1,0 +1,29 @@
+# 在两个受支持的 Python 小版本上执行离线检查。
+name: Linux CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: PYTHONPATH=src python3 -m unittest discover -s tests -t .
+      - run: python3 -m compileall -q src tests
+      - run: |
+          sh -n packaging/linux/install.sh
+          sh -n packaging/linux/uninstall.sh
+          sh -n packaging/linux/enable-timer.sh
